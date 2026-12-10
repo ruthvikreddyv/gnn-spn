@@ -74,6 +74,8 @@ class RolloutBuffer:
         self.ptr = 0
 
     def add(self, X, A, actions, log_probs, reward, value, done):
+        if self.ready():
+            raise ValueError("Rollout buffer is full. Consume and clear it before adding another step.")
         t = self.ptr
         self.X[t]         = X
         self.A[t]         = A
@@ -90,7 +92,6 @@ class RolloutBuffer:
     def compute_gae(self, last_value=0.0):
         T = self.ptr
         adv     = np.zeros(T, dtype=np.float32)
-        returns = np.zeros(T, dtype=np.float32)
         gae     = 0.0
         next_v  = last_value
         for t in reversed(range(T)):
@@ -102,7 +103,8 @@ class RolloutBuffer:
             next_v = self.values[t]
         returns = adv + self.values[:T]
         # normalise advantages
-        adv = (adv - adv.mean()) / (adv.std() + 1e-8)
+        if T:
+            adv = (adv - adv.mean()) / (adv.std() + 1e-8)
         return (self.X[:T], self.A[:T], self.actions[:T],
                 self.log_probs[:T], returns, adv)
 
