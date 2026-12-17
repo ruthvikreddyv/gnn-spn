@@ -1,5 +1,7 @@
 # GNN-SPN:
 
+[Explore the animated V2X example](https://ruthvik-portfolio-gules.vercel.app/research/gnn-spn.html) · [Offline HTML](docs/explorer.html)
+
 Graph Neural Network with Supervised Policy Network for V2X Resource Allocation.
 **Supervised Pre-training → PPO Fine-tuning**.
 
